@@ -1,0 +1,246 @@
+✅ Full Roadmap: Linux → Git → SDLC Project → AWS → DevOps Tools
+Phase 1 — Linux Basics 
+Goal: Become comfortable operating Linux like a DevOps engineer.
+1.1 Linux Commands – top 50 
+1.2 shell scipt videos by Abhishek veeramalla --later
+
+Phase 2 — Git & GitHub 
+Goal: Use Git like a professional engineer in team workflows.
+2.1 Core Git
+    • git init, clone
+    • staging: add, status
+    • commits: commit, commit messages best practices
+    • view history: log, diff, show
+2.2 Branching & Merging (your requested subpoints)
+    • Create branch: 
+        ◦ git branch feature/login
+        ◦ git checkout -b feature/login (create + switch)
+    • Switch branch: 
+        ◦ git checkout main
+    • Merge: 
+        ◦ git merge feature/login
+2.3 Remote + GitHub workflow
+    • git remote -v, push, pull, fetch
+    • Pull requests (PR) 
+✅ Checkpoint tasks
+    • Work in feature branch → PR → merge
+    • Handle conflict simulation
+
+Phase 3 — SDLC Understanding via Mini Project 
+Goal: Understand how real applications are built & deployed.
+3.1 Build a simple app in local (frontend + backend + DB)
+
+Phase 4 — AWS Cloud Roadmap 
+Goal: Deploy and operate the project on AWS using core services.
+4.1 IAM (Identity & Access Management)
+Sub-topics
+    • Users vs Groups vs Roles
+    • Policies (managed vs inline)
+    • Policy evaluation logic (Allow/Deny)
+    • MFA + password policies
+    • Access Keys & best practices
+    • AssumeRole 
+    • IAM for EC2 (instance profiles)
+✅ Hands-on
+    • Create least-privilege policy for S3 read-only
+    • Create EC2 role to access S3 without keys
+
+4.2 VPC (Networking Foundation)
+Sub-topics
+    • VPC, CIDR, subnets (public/private)
+    • Route tables
+    • Internet Gateway (IGW)
+    • NAT Gateway (private subnet internet access)
+    • Security Groups (stateful)
+    • NACLs (stateless)
+    • Peering (optional later)
+✅ Hands-on
+    • Build VPC with 2 public + 2 private subnets
+    • Deploy EC2 in public subnet + RDS in private subnet
+
+4.3 EC2 (Compute)
+Sub-topics (as requested)
+    • AMI basics (Amazon Machine Image)
+    • Instance types (t, m, c families)
+    • EBS volumes (gp3/io1), snapshots
+    • Key pairs & SSH
+    • User data scripts (bootstrapping)
+    • Security groups for EC2
+    • Elastic IP
+    • Load Balancer (ALB basics)
+    • Auto Scaling Group (ASG)
+    • Launch templates
+    • Placement groups (optional)
+    • EC2 monitoring & status checks
+✅ Hands-on
+    • Launch EC2, install nginx
+    • Use user-data to auto-configure app
+    • Set up ASG + ALB (basic)
+
+4.4 S3 (Storage)
+Sub-topics
+    • Buckets and objects
+    • Versioning
+    • Storage classes
+    • Bucket policies vs IAM policies
+    • CORS configuration
+    • Static website hosting
+    • Encryption: SSE-S3 / SSE-KMS
+    • Lifecycle rules
+    • Pre-signed URLs
+    • Event notifications (to Lambda)
+✅ Hands-on
+    • Host frontend build on S3
+    • Secure bucket with CloudFront Origin Access Control (later)
+
+4.5 CloudFront (CDN)
+Sub-topics
+    • Distributions
+    • Origins (S3 / ALB)
+    • Cache behaviors
+    • Invalidations
+    • HTTPS with ACM certificates
+    • Origin Access Control (OAC) / Origin Access Identity (legacy)
+    • Geo restriction (optional)
+    • WAF (optional later)
+✅ Hands-on
+    • Serve S3-hosted frontend using CloudFront + HTTPS
+
+4.6 RDS (Managed Database)
+Sub-topics
+    • Engines: PostgreSQL/MySQL
+    • DB subnet groups (private subnets)
+    • Parameter groups
+    • Backups & snapshots
+    • Multi-AZ
+    • Read replicas
+    • Security groups & connectivity
+    • Performance insights (optional)
+    • Rotation of credentials (optional: Secrets Manager)
+✅ Hands-on
+    • Deploy RDS in private subnet
+    • Connect from backend in EC2 using SG rules
+
+4.7 Lambda (Serverless)
+Sub-topics
+    • Event-driven model
+    • Triggers: S3, API Gateway, CloudWatch, SQS (optional)
+    • IAM execution role
+    • Timeout/memory sizing
+    • Environment variables
+    • Layers
+    • Logging to CloudWatch
+    • Versioning and Aliases
+✅ Hands-on
+    • Trigger Lambda on S3 upload → update DB or process file
+
+4.8 CloudWatch (Monitoring & Logs)
+Sub-topics
+    • Metrics and dashboards
+    • Log groups & log streams
+    • CloudWatch Agent
+    • Alarms
+    • Events/EventBridge (modern)
+    • EC2, ALB metrics
+    • Lambda logs
+    • Custom metrics (optional)
+✅ Hands-on
+    • Create alarm for EC2 CPU > 70%
+    • Collect application logs from EC2 using agent
+
+Phase 5 — DevOps Tools Roadmap 
+Your tools: Jenkins, GitHub Actions, Docker, Kubernetes, Prometheus, Grafana
+Here’s the best learning order and deep sub-points.
+
+5.1 Docker (Start here)
+Sub-topics
+    • Images vs containers
+    • Dockerfile: 
+        ◦ FROM, RUN, COPY, WORKDIR, EXPOSE, CMD, ENTRYPOINT
+    • Layers and caching
+    • .dockerignore
+    • Volumes
+    • Networks
+    • Docker Compose
+    • Image tagging & pushing (Docker Hub / ECR)
+✅ Hands-on
+    • Containerize frontend, backend, db using docker-compose
+    • Push backend image to AWS ECR
+
+5.2 CI/CD with GitHub Actions (easy start)
+Sub-topics
+    • Workflow files .github/workflows/*.yml
+    • Jobs, steps, runners
+    • Triggers: push, PR, schedule
+    • Secrets & environment variables
+    • Caching dependencies
+    • Build + test + Docker build
+    • Publish image to ECR
+    • Deploy step (SSH to EC2 or kubectl to cluster)
+✅ Hands-on
+    • Pipeline: lint/test → docker build → push to ECR
+
+5.3 Jenkins (classic DevOps)
+Sub-topics
+    • Jenkins architecture (controller/agent)
+    • Install Jenkins (EC2 docker or native)
+    • Freestyle vs pipeline jobs
+    • Jenkinsfile (Declarative pipeline)
+    • Credentials management
+    • Webhooks (GitHub integration)
+    • Artifact management
+    • Parameterized builds
+    • Shared libraries (advanced)
+✅ Hands-on
+    • Build same pipeline in Jenkins that you did in GitHub Actions
+
+5.4 Kubernetes (K8s)
+Core concepts (must learn)
+    • Cluster components: API server, scheduler, controller manager
+    • Nodes & pods
+    • Deployments, ReplicaSets
+    • Services: 
+        ◦ ClusterIP, NodePort, LoadBalancer
+    • Ingress + Ingress Controller
+    • ConfigMaps, Secrets
+    • Volumes, PV/PVC, StorageClass
+    • Namespaces
+    • Resource requests/limits
+    • HPA (Horizontal Pod Autoscaler)
+    • Helm basics
+    • Rolling updates & rollbacks
+✅ Hands-on
+    • Deploy backend + frontend to k8s
+    • Use ConfigMap for env vars
+    • Use Ingress to expose service
+    • Add HPA and autoscaling test
+
+5.5 Observability: Prometheus + Grafana
+Prometheus sub-topics
+    • Metrics model (time-series)
+    • Prometheus server + scraping
+    • Exporters: 
+        ◦ node-exporter
+        ◦ kube-state-metrics
+    • Service discovery in Kubernetes
+    • Alertmanager basics
+    • PromQL basics
+Grafana sub-topics
+    • Data sources (Prometheus)
+    • Dashboards & panels
+    • Variables and templating
+    • Alerts in Grafana
+    • Import dashboards (Kubernetes cluster dashboards)
+✅ Hands-on
+    • Install kube-prometheus-stack via Helm
+    • Dashboard for CPU/memory/pod restarts
+    • Alert when pod restarts > threshold
+
+✅ End-to-End Capstone (Best way to learn fast)
+Build ONE project and keep upgrading it through the roadmap.
+Final target architecture
+    • Frontend → S3 + CloudFront
+    • Backend → Kubernetes (EKS later) OR EC2 + ALB + ASG (start simple)
+    • Database → RDS (private subnet)
+    • CI/CD → GitHub Actions (or Jenkins)
+    • Monitoring → CloudWatch + Prometheus + Grafana
